@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soul Colorist · COCO江</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Sans+TC:wght@300;400;500&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --peach: #f5c9b3; --peach-pale: #fff4ef;
+            --td: #3a2e2e; --tm: #7a6060; --ts: #b09898;
+            --line: rgba(200,170,160,.25); --cream: #fdf8f4;
+        }
+        body { font-family: 'Lato', 'Noto Sans TC', sans-serif; background: var(--cream); color: var(--td); margin: 0; min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+        .bg-wash { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, #fff, var(--peach-pale)); z-index: -1; }
+        .card { width: 90%; max-width: 400px; background: rgba(255,255,255,0.7); backdrop-filter: blur(10px); border-radius: 40px; padding: 40px 20px; text-align: center; border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0,0,0,0.05); }
+        .avatar { width: 100px; height: 100px; border-radius: 50%; background: var(--peach); margin-bottom: 20px; border: 4px solid #fff; }
+        h1 { font-family: 'Cormorant Garamond', serif; font-size: 28px; margin: 10px 0; }
+        p { color: var(--tm); font-size: 14px; margin-bottom: 30px; }
+        .btn { display: block; padding: 15px; margin: 10px 0; background: #fff; border: 1px solid var(--line); border-radius: 15px; text-decoration: none; color: var(--td); transition: 0.3s; }
+        .btn:hover { transform: translateY(-3px); border-color: var(--peach); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body>
+    <div class="bg-wash"></div>
+    <div class="card">
+        <div style="display: flex; justify-content: center;"><div class="avatar"></div></div>
+        <h1>Soul Colorist · COCO江</h1>
+        <p>插畫師 | 靈魂導師 | 療癒系空間</p>
+        <a href="#" class="btn">🎨 作品集 Portfolio</a>
+        <a href="#" class="btn">✨ 直覺靈魂畫像</a>
+        <a href="#" class="btn">🔮 預約服務諮詢</a>
+        <a href="https://www.instagram.com/" target="_blank" class="btn">📱 Instagram</a>
+    </div>
+</body>
+</html>
