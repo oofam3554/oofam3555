@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soul Colorist · COCO江</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Sans+TC:wght@300;400;500&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --peach:#f5c9b3;--peach-lt:#fde8dc;--peach-pale:#fff4ef;
+  --lav:#c9b8e8;--lav-lt:#e8e0f7;--lav-pale:#f4f0fc;
+  --sage:#bdd4c4;--cream:#fdf8f4;
+  --td:#3a2e2e;--tm:#7a6060;--ts:#b09898;--line:rgba(200,170,160,.25);
+  --adm-bg:#1a1520;--adm-card:#241e2e;--adm-border:#3a3048;
+  --adm-accent:#c9b8e8;--adm-text:#e8e0f7;--adm-muted:#8a7a9a;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Lato','Noto Sans TC',sans-serif;background:var(--cream);color:var(--td);min-height:100vh;overflow-x:hidden;}
+
+.bg-wash{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 80% 50% at 15% 20%,rgba(245,201,179,.22) 0%,transparent 70%),
+             radial-gradient(ellipse 60% 60% at 85% 75%,rgba(201,184,232,.18) 0%,transparent 70%);}
+.petal{position:fixed;pointer-events:none;z-index:0;opacity:.18;animation:floatPetal linear infinite;}
+@keyframes floatPetal{0%{transform:translateY(-60px) rotate(0deg);opacity:0}10%{opacity:.18}90%{opacity:.12}100%{transform:translateY(110vh) rotate(360deg);opacity:0}}
+
+.page{position:relative;z-index:1;max-width:500px;margin:0 auto;padding:0 20px 100px;}
+@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* HEADER */
+.site-header{text-align:center;padding:44px 0 8px;animation:riseIn .9s ease both;}
+.header-eyebrow{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--peach);margin-bottom:10px;}
+
+/* ── MAIN CAROUSEL ── */
+.carousel-wrap{position:relative;border-radius:28px;overflow:hidden;height:230px;margin-bottom:-56px;
+  box-shadow:0 12px 48px rgba(180,130,120,.15);animation:riseIn .9s ease .05s both;}
+.car-track{display:flex;height:100%;transition:transform .8s cubic-bezier(.4,0,.2,1);}
+.car-slide{min-width:100%;height:100%;display:flex;align-items:center;position:relative;overflow:hidden;padding:32px 36px;}
+.car-slide::before{content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.15);}
+.car-slide::after{content:'';position:absolute;bottom:-30px;left:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.1);}
+.car-s0{background:linear-gradient(135deg,#f5c9b3 0%,#e8a5c0 50%,#c9b8e8 100%);}
+.car-s1{background:linear-gradient(135deg,#e8d4f0 0%,#c9b8e8 40%,#b8d4e8 100%);}
+.car-s2{background:linear-gradient(135deg,#fde8dc 0%,#f5c9b3 50%,#e8c4b8 100%);}
+.car-bg-img{position:absolute;inset:0;background-size:cover;z-index:0;}
+.car-bg-ovr{position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.22);}
+.car-content{position:relative;z-index:2;text-align:left;}
+.car-tag{display:inline-block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.9);background:rgba(255,255,255,.2);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);padding:4px 12px;border-radius:99px;margin-bottom:12px;}
+.car-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;font-style:italic;color:#fff;line-height:1.3;text-shadow:0 2px 12px rgba(120,80,80,.2);}
+.car-desc{font-size:12px;color:rgba(255,255,255,.82);margin-top:8px;line-height:1.6;}
+.car-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:5;}
+.cdot{width:5px;height:5px;border-radius:99px;background:rgba(255,255,255,.4);cursor:pointer;transition:all .35s;}
+.cdot.on{width:18px;background:rgba(255,255,255,.9);}
+.car-nav{position:absolute;bottom:10px;right:16px;display:flex;gap:4px;z-index:5;}
+.car-nb{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.25);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);color:rgba(255,255,255,.85);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.car-nb:hover{background:rgba(255,255,255,.45);}
+
+/* PROFILE CARD */
+.profile{background:rgba(255,252,249,.92);backdrop-filter:blur(20px);border:1px solid rgba(245,201,179,.35);border-radius:28px;padding:70px 32px 32px;text-align:center;position:relative;animation:riseIn .9s ease .12s both;box-shadow:0 4px 40px rgba(180,130,120,.08);}
+.profile::before{content:'';position:absolute;top:0;left:15%;right:15%;height:1.5px;background:linear-gradient(90deg,transparent,var(--peach),var(--lav),var(--peach),transparent);border-radius:99px;}
+.profile::after{content:'✦';position:absolute;top:14px;right:18px;font-size:10px;color:var(--peach);opacity:.6;}
+.avatar-wrap{margin:0 auto 18px;width:88px;height:88px;position:relative;}
+.avatar{width:88px;height:88px;border-radius:50%;background:linear-gradient(145deg,var(--peach-lt),var(--lav-lt));display:flex;align-items:center;justify-content:center;font-size:38px;border:2.5px solid rgba(255,255,255,.9);box-shadow:0 0 0 5px rgba(245,201,179,.25),0 8px 28px rgba(180,130,120,.2);overflow:hidden;}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.avatar-halo{position:absolute;inset:-8px;border-radius:50%;border:1.5px dashed rgba(201,184,232,.5);animation:slowSpin 20s linear infinite;}
+.avatar-halo2{position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(245,201,179,.3);animation:slowSpin 30s linear infinite reverse;}
+@keyframes slowSpin{to{transform:rotate(360deg)}}
+.profile-name{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:500;color:var(--td);}
+.profile-en{font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;color:var(--ts);letter-spacing:.08em;margin-top:2px;margin-bottom:16px;}
+.ornament{display:flex;align-items:center;gap:10px;justify-content:center;margin:14px 0;}
+.ornament-line{width:36px;height:1px;background:var(--line);}
+.ornament-sym{font-size:11px;color:var(--peach);letter-spacing:.3em;}
+.profile-bio{font-size:13px;line-height:1.9;color:var(--tm);max-width:360px;margin:0 auto 18px;font-weight:300;}
+.pill-row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:4px;}
+.pill{font-size:10px;letter-spacing:.08em;padding:5px 14px;border-radius:99px;border:1px solid rgba(201,184,232,.4);background:var(--lav-pale);color:#7c6898;}
+.stats-row{display:flex;margin-top:22px;background:linear-gradient(135deg,var(--peach-pale),var(--lav-pale));border:1px solid var(--line);border-radius:18px;overflow:hidden;}
+.stat{flex:1;text-align:center;padding:16px 8px;}
+.stat+.stat{border-left:1px solid var(--line);}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;color:#c08878;line-height:1;}
+.stat-l{font-size:10px;color:var(--ts);margin-top:4px;letter-spacing:.06em;}
+
+/* SECTION SEP */
+.section-sep{display:flex;align-items:center;gap:12px;margin:22px 0 12px;}
+.sep-line{flex:1;height:1px;background:var(--line);}
+.sep-txt{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--ts);}
+.sep-petal{font-size:10px;color:var(--peach);}
+
+/* LINK CARDS */
+.links{display:flex;flex-direction:column;gap:9px;}
+.lcard{display:flex;align-items:center;text-decoration:none;color:inherit;background:rgba(255,252,249,.88);backdrop-filter:blur(12px);border:1px solid rgba(230,200,195,.35);border-radius:18px;padding:14px 18px;transition:all .25s ease;position:relative;overflow:hidden;}
+.lcard::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(245,201,179,.08),rgba(201,184,232,.06));opacity:0;transition:opacity .25s;}
+.lcard:hover{border-color:rgba(201,184,232,.5);transform:translateY(-2px);box-shadow:0 8px 28px rgba(180,130,170,.12);}
+.lcard:hover::before{opacity:1;}
+.lcard-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;margin-right:14px;border:1px solid rgba(255,255,255,.6);}
+.ic-peach{background:linear-gradient(145deg,#fde8dc,#f5c9b3);}
+.ic-lav{background:linear-gradient(145deg,#e8e0f7,#c9b8e8);}
+.ic-rose{background:linear-gradient(145deg,#f7e0e8,#e8a5c0);}
+.ic-sage{background:linear-gradient(145deg,#d8eadd,#bdd4c4);}
+.ic-gold{background:linear-gradient(145deg,#f7f0d8,#e8d4a0);}
+.lcard-body{flex:1;}
+.lcard-name{font-size:13.5px;font-weight:500;color:var(--td);}
+.lcard-desc{font-size:11px;color:var(--ts);margin-top:2px;font-weight:300;}
+.lcard-arr{font-size:13px;color:var(--peach);transition:transform .2s;}
+.lcard:hover .lcard-arr{transform:translateX(3px);}
+.lcard-edit-badge{display:none;position:absolute;top:8px;right:8px;background:var(--adm-accent);color:#2a1a3a;font-size:9px;padding:3px 8px;border-radius:99px;letter-spacing:.06em;font-weight:600;}
+body.admin-mode .lcard-edit-badge{display:block;}
+body.admin-mode .lcard{cursor:pointer;border-color:rgba(201,184,232,.4);}
+
+/* ── PORTFOLIO CAROUSEL (single slide) ── */
+.portfolio-strip{margin-top:14px;background:linear-gradient(135deg,rgba(253,232,220,.7),rgba(232,224,247,.7));border:1px solid rgba(201,184,232,.25);border-radius:22px;padding:22px;animation:riseIn .9s ease .35s both;}
+.ps-title{font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:var(--td);margin-bottom:2px;}
+.ps-sub{font-size:11px;color:var(--ts);margin-bottom:14px;font-weight:300;}
+.port-car{position:relative;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.25);}
+.port-track{display:flex;transition:transform .6s cubic-bezier(.4,0,.2,1);}
+.port-slide{min-width:100%;aspect-ratio:4/3;border-radius:16px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:48px;position:relative;border:1px solid rgba(255,255,255,.5);}
+.port-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.port-slide .ps-emoji{position:relative;z-index:1;}
+.port-pc0{background:linear-gradient(145deg,#fde8dc,#f5c9b3);}
+.port-pc1{background:linear-gradient(145deg,#e8e0f7,#c9b8e8);}
+.port-pc2{background:linear-gradient(145deg,#f7e0e8,#e8a5c0);}
+.port-pc3{background:linear-gradient(145deg,#d8eadd,#bdd4c4);}
+.port-pc4{background:linear-gradient(145deg,#fde8dc,#e8c4a0);}
+/* counter badge */
+.port-counter{position:absolute;bottom:10px;right:12px;background:rgba(0,0,0,.3);backdrop-filter:blur(6px);color:#fff;font-size:10px;padding:3px 10px;border-radius:99px;z-index:5;letter-spacing:.06em;}
+.port-nav{display:flex;justify-content:space-between;align-items:center;margin-top:10px;}
+.port-dots{display:flex;gap:5px;flex-wrap:wrap;}
+.port-dot{width:5px;height:5px;border-radius:99px;background:rgba(180,140,160,.3);cursor:pointer;transition:all .3s;}
+.port-dot.on{width:14px;background:#c08878;}
+.port-btns{display:flex;gap:5px;}
+.port-btn{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.55);border:1px solid rgba(201,184,232,.4);color:var(--td);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.port-btn:hover{background:rgba(255,255,255,.9);}
+
+/* CTA */
+.cta-band{margin-top:14px;background:linear-gradient(130deg,#f5c9b3 0%,#d8b4e8 100%);border-radius:22px;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;animation:riseIn .9s ease .4s both;box-shadow:0 6px 28px rgba(200,140,160,.2);position:relative;overflow:hidden;}
+.cta-band::before{content:'✦  ✦  ✦';position:absolute;top:10px;right:20px;font-size:8px;letter-spacing:.5em;color:rgba(255,255,255,.3);}
+.cta-txt strong{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:#3a2a2a;font-weight:500;}
+.cta-txt span{font-size:11px;color:rgba(80,50,50,.7);margin-top:2px;display:block;}
+.cta-btn{flex-shrink:0;background:rgba(255,255,255,.55);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);color:#7a4858;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:10px 18px;border-radius:10px;cursor:pointer;text-decoration:none;transition:all .22s;white-space:nowrap;}
+.cta-btn:hover{background:rgba(255,255,255,.75);transform:translateY(-1px);}
+
+.footer{text-align:center;margin-top:40px;font-size:10px;letter-spacing:.15em;color:var(--ts);opacity:.6;}
+.footer-sym{color:var(--peach);}
+
+/* ADMIN TRIGGER */
+.admin-trigger{position:fixed;bottom:24px;right:24px;z-index:999;width:44px;height:44px;border-radius:50%;background:rgba(36,30,46,.85);backdrop-filter:blur(12px);border:1px solid #3a3048;color:#c9b8e8;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,.3);transition:all .2s;}
+.admin-trigger:hover{background:#3a3048;transform:scale(1.08);}
+.admin-bar{display:none;position:fixed;top:0;left:0;right:0;z-index:998;background:linear-gradient(90deg,var(--adm-bg),#2a1e3a);padding:8px 20px;font-size:11px;color:var(--adm-accent);letter-spacing:.08em;text-align:center;border-bottom:1px solid var(--adm-border);}
+body.admin-mode .admin-bar{display:block;}
+body.admin-mode .page{padding-top:36px;}
+
+/* ADMIN PANEL */
+.admin-overlay{position:fixed;inset:0;z-index:1000;display:none;}
+.admin-overlay.open{display:flex;animation:fadeIn .2s ease;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.admin-backdrop{position:absolute;inset:0;background:rgba(10,8,16,.55);backdrop-filter:blur(4px);}
+.admin-panel{position:relative;z-index:1;width:100%;max-width:460px;height:100vh;margin-left:auto;background:var(--adm-bg);border-left:1px solid var(--adm-border);display:flex;flex-direction:column;animation:slideIn .3s cubic-bezier(.4,0,.2,1);}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.adm-header{padding:18px 22px 14px;border-bottom:1px solid var(--adm-border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.adm-title{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--adm-text);}
+.adm-close{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--adm-border);color:var(--adm-muted);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.adm-close:hover{background:rgba(255,255,255,.1);color:var(--adm-text);}
+.adm-tabs{display:flex;padding:0 16px;border-bottom:1px solid var(--adm-border);flex-shrink:0;gap:0;overflow-x:auto;}
+.adm-tab{padding:11px 10px;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--adm-muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;flex-shrink:0;}
+.adm-tab.active{color:var(--adm-accent);border-bottom-color:var(--adm-accent);}
+.adm-body{flex:1;overflow-y:auto;padding:20px 22px;}
+.adm-body::-webkit-scrollbar{width:4px;}
+.adm-body::-webkit-scrollbar-thumb{background:var(--adm-border);border-radius:99px;}
+.adm-pane{display:none;}
+.adm-pane.active{display:block;}
+.adm-section{background:var(--adm-card);border:1px solid var(--adm-border);border-radius:14px;padding:18px;margin-bottom:14px;}
+.adm-section-title{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--adm-accent);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.adm-section-title::after{content:'';flex:1;height:1px;background:var(--adm-border);}
+.adm-field{margin-bottom:12px;}
+.adm-label{font-size:10px;letter-spacing:.08em;color:var(--adm-muted);text-transform:uppercase;margin-bottom:5px;display:block;}
+.adm-input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--adm-border);border-radius:8px;padding:9px 12px;font-size:12px;color:var(--adm-text);outline:none;transition:border .2s;font-family:'Lato',sans-serif;}
+.adm-input:focus{border-color:var(--adm-accent);}
+.adm-textarea{resize:vertical;min-height:72px;line-height:1.6;}
+
+/* ── IMAGE UPLOAD (with size info) ── */
+.img-upload-zone{border:1.5px dashed var(--adm-border);border-radius:10px;padding:14px;text-align:center;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+.img-upload-zone:hover{border-color:var(--adm-accent);background:rgba(201,184,232,.04);}
+.img-upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.img-upload-icon{font-size:20px;margin-bottom:4px;}
+.img-upload-txt{font-size:11px;color:var(--adm-muted);}
+.img-upload-txt strong{color:var(--adm-accent);}
+/* size info badge */
+.img-spec{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px;}
+.img-spec-tag{font-size:9px;letter-spacing:.06em;padding:3px 8px;border-radius:5px;background:rgba(255,255,255,.05);border:1px solid var(--adm-border);color:var(--adm-muted);}
+.img-spec-tag.green{border-color:rgba(100,200,120,.3);color:#88c8a0;}
+.img-spec-tag.orange{border-color:rgba(230,180,80,.3);color:#d4aa60;}
+.img-spec-tag.red{border-color:rgba(230,100,100,.3);color:#e8a0a0;}
+/* preview + position adjuster */
+.img-adjuster{margin-top:10px;display:none;border-radius:10px;overflow:hidden;border:1px solid var(--adm-border);}
+.img-adjuster.show{display:block;}
+.img-adjuster-preview{width:100%;height:120px;position:relative;overflow:hidden;background:#111;cursor:grab;}
+.img-adjuster-preview.grabbing{cursor:grabbing;}
+.img-adjuster-preview img{position:absolute;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;}
+.img-adjuster-hint{font-size:10px;color:var(--adm-muted);text-align:center;padding:7px;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;gap:6px;}
+.img-adjuster-hint span{font-size:12px;}
+.img-file-info{font-size:10px;color:var(--adm-muted);margin-top:6px;text-align:center;}
+.img-file-size-ok{color:#88c8a0;}
+.img-file-size-warn{color:#d4aa60;}
+.img-file-size-err{color:#e8a0a0;}
+
+/* portfolio admin grid */
+.port-admin-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px;}
+.pa-cell{aspect-ratio:1;border-radius:10px;background:rgba(255,255,255,.04);border:1.5px dashed var(--adm-border);position:relative;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.pa-cell:hover{border-color:var(--adm-accent);}
+.pa-cell input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.pa-cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.pa-cell-lbl{font-size:16px;pointer-events:none;}
+.pa-cell-rm{position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.55);border:none;color:white;font-size:10px;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:10;pointer-events:all;}
+.pa-cell:hover .pa-cell-rm{display:flex;}
+/* edit position btn on pa-cell */
+.pa-cell-pos{position:absolute;bottom:2px;left:2px;width:18px;height:18px;border-radius:50%;background:rgba(201,184,232,.7);border:none;color:#2a1a3a;font-size:9px;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:10;pointer-events:all;}
+.pa-cell:hover .pa-cell-pos{display:flex;}
+
+/* link editors */
+.link-adm-item{background:rgba(255,255,255,.03);border:1px solid var(--adm-border);border-radius:10px;padding:14px;margin-bottom:10px;}
+.link-adm-head{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.link-adm-emoji-box{width:30px;height:30px;border-radius:8px;background:rgba(201,184,232,.1);border:1px solid var(--adm-border);display:flex;align-items:center;justify-content:center;font-size:14px;}
+.link-adm-name{font-size:12px;color:var(--adm-text);flex:1;}
+.link-adm-rm{background:rgba(232,165,165,.15);border:1px solid rgba(232,165,165,.3);color:#e8a5a5;font-size:10px;padding:3px 8px;border-radius:6px;cursor:pointer;}
+.adm-add-btn{width:100%;padding:10px;border-radius:8px;border:1.5px dashed var(--adm-border);background:transparent;color:var(--adm-accent);font-size:12px;cursor:pointer;transition:all .2s;font-family:'Lato',sans-serif;letter-spacing:.06em;}
+.adm-add-btn:hover{background:rgba(201,184,232,.08);border-color:var(--adm-accent);}
+
+/* save bar */
+.adm-save-bar{padding:14px 22px;border-top:1px solid var(--adm-border);flex-shrink:0;}
+.adm-save-btn{width:100%;padding:12px;border-radius:10px;background:linear-gradient(135deg,#c9b8e8,#e8a5c0);border:none;color:#3a2a3a;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s;font-family:'Lato',sans-serif;}
+.adm-save-btn:hover{filter:brightness(1.07);transform:translateY(-1px);}
+.adm-saved-msg{text-align:center;font-size:11px;color:#a888b8;margin-top:8px;opacity:0;transition:opacity .3s;}
+.adm-saved-msg.show{opacity:1;}
+
+/* LOGIN */
+.adm-login{position:absolute;inset:0;background:var(--adm-bg);z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;}
+.adm-login-logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--adm-text);text-align:center;margin-bottom:6px;}
+.adm-login-sub{font-size:11px;color:var(--adm-muted);letter-spacing:.1em;text-align:center;margin-bottom:28px;}
+.adm-login-box{width:100%;max-width:320px;}
+.adm-login-field{margin-bottom:14px;}
+.adm-login-btn{width:100%;padding:12px;border-radius:10px;background:linear-gradient(135deg,#c9b8e8,#e8a5c0);border:none;color:#3a2a3a;font-size:13px;font-weight:600;cursor:pointer;font-family:'Lato',sans-serif;letter-spacing:.05em;transition:all .2s;}
+.adm-login-err{font-size:11px;color:#e8a5a5;text-align:center;margin-top:10px;display:none;}
+.adm-login-err.show{display:block;}
+
+/* IMAGE POSITION MODAL */
+.pos-modal-overlay{position:fixed;inset:0;z-index:2100;display:none;align-items:center;justify-content:center;padding:16px;}
+.pos-modal-overlay.open{display:flex;animation:fadeIn .2s ease;}
+.pos-modal-bg{position:absolute;inset:0;background:rgba(10,8,16,.7);backdrop-filter:blur(6px);}
+.pos-modal{position:relative;z-index:1;background:var(--adm-bg);border:1px solid var(--adm-border);border-radius:20px;width:100%;max-width:380px;padding:22px;animation:riseIn .3s ease;}
+.pos-modal-title{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--adm-text);margin-bottom:4px;text-align:center;}
+.pos-modal-hint{font-size:10px;color:var(--adm-muted);text-align:center;margin-bottom:14px;}
+.pos-canvas{width:100%;aspect-ratio:4/3;border-radius:12px;overflow:hidden;position:relative;background:#111;cursor:grab;border:1px solid var(--adm-border);}
+.pos-canvas.grabbing{cursor:grabbing;}
+.pos-canvas img{position:absolute;object-fit:cover;pointer-events:none;user-select:none;width:100%;height:100%;}
+.pos-crosshair{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:20px;height:20px;pointer-events:none;z-index:5;}
+.pos-crosshair::before,.pos-crosshair::after{content:'';position:absolute;background:rgba(255,255,255,.8);}
+.pos-crosshair::before{width:1px;height:100%;left:50%;transform:translateX(-50%);}
+.pos-crosshair::after{height:1px;width:100%;top:50%;transform:translateY(-50%);}
+.pos-actions{display:flex;gap:8px;margin-top:14px;}
+.pos-save{flex:1;padding:10px;border-radius:8px;background:linear-gradient(135deg,#c9b8e8,#e8a5c0);border:none;color:#3a2a3a;font-size:12px;font-weight:600;cursor:pointer;font-family:'Lato',sans-serif;}
+.pos-cancel{padding:10px 16px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--adm-border);color:var(--adm-muted);font-size:12px;cursor:pointer;font-family:'Lato',sans-serif;}
+.pos-coords{font-size:10px;color:var(--adm-muted);text-align:center;margin-top:8px;letter-spacing:.05em;}
+
+/* LINK EDIT MODAL */
+.link-modal-overlay{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;}
+.link-modal-overlay.open{display:flex;animation:fadeIn .2s ease;}
+.link-modal-bg{position:absolute;inset:0;background:rgba(10,8,16,.6);backdrop-filter:blur(6px);}
+.link-modal{position:relative;z-index:1;background:var(--adm-bg);border:1px solid var(--adm-border);border-radius:20px;width:100%;max-width:380px;padding:24px;animation:riseIn .3s ease;}
+.link-modal-title{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--adm-text);margin-bottom:18px;text-align:center;}
+.link-modal-actions{display:flex;gap:8px;margin-top:16px;}
+.link-modal-save{flex:1;padding:10px;border-radius:8px;background:linear-gradient(135deg,#c9b8e8,#e8a5c0);border:none;color:#3a2a3a;font-size:12px;font-weight:600;cursor:pointer;font-family:'Lato',sans-serif;}
+.link-modal-cancel{padding:10px 16px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--adm-border);color:var(--adm-muted);font-size:12px;cursor:pointer;font-family:'Lato',sans-serif;}
+</style>
+</head>
+<body>
+
+<div class="bg-wash"></div>
+<div id="petals"></div>
+<div class="admin-bar">✦ 後台編輯模式 — 點擊連結卡片可快速編輯 · 再按 ⚙️ 離開編輯模式 ✦</div>
+
+<div class="page">
+  <header class="site-header"><div class="header-eyebrow">✦ &nbsp; Soul Colorist &nbsp; ✦</div></header>
+
+  <!-- MAIN CAROUSEL -->
+  <div class="carousel-wrap">
+    <div class="car-track" id="carTrack"></div>
+    <div class="car-dots" id="carDots"></div>
+    <div class="car-nav">
+      <button class="car-nb" onclick="carSlide(-1)">‹</button>
+      <button class="car-nb" onclick="carSlide(1)">›</button>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="profile">
+    <div class="avatar-wrap">
+      <div class="avatar" id="avatarEl"><span>🎨</span></div>
+      <div class="avatar-halo"></div><div class="avatar-halo2"></div>
+    </div>
+    <div class="profile-name" id="profileName">COCO 江</div>
+    <div class="profile-en" id="profileEn">Soul Colorist</div>
+    <div class="ornament"><div class="ornament-line"></div><div class="ornament-sym">✦ ✦ ✦</div><div class="ornament-line"></div></div>
+    <p class="profile-bio" id="profileBio"></p>
+    <div class="pill-row" id="pillRow"></div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-n" id="stat0n">500+</div><div class="stat-l" id="stat0l">委託完成</div></div>
+      <div class="stat"><div class="stat-n" id="stat1n">3yr</div><div class="stat-l" id="stat1l">創作年資</div></div>
+      <div class="stat"><div class="stat-n" id="stat2n">💛</div><div class="stat-l" id="stat2l">療癒無數</div></div>
+    </div>
+  </div>
+
+  <!-- LINKS -->
+  <div class="section-sep"><div class="sep-line"></div><div class="sep-petal">✿</div><div class="sep-txt">找到我</div><div class="sep-petal">✿</div><div class="sep-line"></div></div>
+  <div class="links" id="linksList"></div>
+
+  <!-- PORTFOLIO A -->
+  <div class="section-sep"><div class="sep-line"></div><div class="sep-petal">✿</div><div class="sep-txt" id="portA-sep">作品集 I</div><div class="sep-petal">✿</div><div class="sep-line"></div></div>
+  <div class="portfolio-strip">
+    <div class="ps-title" id="portA-title">Recent Works</div>
+    <div class="ps-sub" id="portA-sub">近期創作精選</div>
+    <div class="port-car" style="position:relative">
+      <div class="port-track" id="portA-track"></div>
+      <div class="port-counter" id="portA-counter">1 / 5</div>
+    </div>
+    <div class="port-nav">
+      <div class="port-dots" id="portA-dots"></div>
+      <div class="port-btns">
+        <button class="port-btn" onclick="portSlide('A',-1)">‹</button>
+        <button class="port-btn" onclick="portSlide('A',1)">›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO B -->
+  <div class="section-sep"><div class="sep-line"></div><div class="sep-petal">✿</div><div class="sep-txt" id="portB-sep">作品集 II</div><div class="sep-petal">✿</div><div class="sep-line"></div></div>
+  <div class="portfolio-strip">
+    <div class="ps-title" id="portB-title">Selected Works</div>
+    <div class="ps-sub" id="portB-sub">精選作品展示</div>
+    <div class="port-car" style="position:relative">
+      <div class="port-track" id="portB-track"></div>
+      <div class="port-counter" id="portB-counter">1 / 5</div>
+    </div>
+    <div class="port-nav">
+      <div class="port-dots" id="portB-dots"></div>
+      <div class="port-btns">
+        <button class="port-btn" onclick="portSlide('B',-1)">‹</button>
+        <button class="port-btn" onclick="portSlide('B',1)">›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-band">
+    <div class="cta-txt"><strong id="ctaTitle">預約專屬插畫委託</strong><span id="ctaDesc">讓畫筆為你珍藏最重要的記憶</span></div>
+    <a href="#" class="cta-btn" id="ctaBtn">立即諮詢</a>
+  </div>
+  <div class="footer"><span class="footer-sym">✦</span> &nbsp; © 2025 Soul Colorist · COCO江 &nbsp; <span class="footer-sym">✦</span></div>
+</div>
+
+<!-- ADMIN TRIGGER -->
+<button class="admin-trigger" id="adminTrigger" title="後台管理">⚙️</button>
+
+<!-- ADMIN PANEL -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-backdrop" onclick="closeAdmin()"></div>
+  <div class="admin-panel">
+
+    <div class="adm-login" id="admLogin">
+      <div class="adm-login-logo">✦ 後台管理 ✦</div>
+      <div class="adm-login-sub">Soul Colorist Admin</div>
+      <div class="adm-login-box">
+        <div class="adm-login-field"><label class="adm-label">帳號</label><input class="adm-input" id="loginUser" type="text" value="admin"></div>
+        <div class="adm-login-field"><label class="adm-label">密碼</label><input class="adm-input" id="loginPass" type="password" placeholder="••••••"></div>
+        <button class="adm-login-btn" onclick="doLogin()">進入後台</button>
+        <div class="adm-login-err" id="loginErr">帳號或密碼錯誤</div>
+        <p style="font-size:10px;color:#6a5a7a;text-align:center;margin-top:14px">預設：admin / 1234</p>
+      </div>
+    </div>
+
+    <div class="adm-header">
+      <div class="adm-title">後台管理</div>
+      <button class="adm-close" onclick="closeAdmin()">✕</button>
+    </div>
+
+    <div class="adm-tabs">
+      <div class="adm-tab active" onclick="switchTab('carousel')">輪播</div>
+      <div class="adm-tab" onclick="switchTab('profile')">個人</div>
+      <div class="adm-tab" onclick="switchTab('portA')">作品I</div>
+      <div class="adm-tab" onclick="switchTab('portB')">作品II</div>
+      <div class="adm-tab" onclick="switchTab('links')">連結</div>
+    </div>
+
+    <div class="adm-body">
+
+      <!-- CAROUSEL -->
+      <div class="adm-pane active" id="pane-carousel">
+        <div id="slideEditors"></div>
+      </div>
+
+      <!-- PROFILE -->
+      <div class="adm-pane" id="pane-profile">
+        <div class="adm-section">
+          <div class="adm-section-title">頭像</div>
+          <div id="avatar-upload-wrap"></div>
+        </div>
+        <div class="adm-section">
+          <div class="adm-section-title">基本資訊</div>
+          <div class="adm-field"><label class="adm-label">名稱</label><input class="adm-input" id="adm-name"></div>
+          <div class="adm-field"><label class="adm-label">品牌英文名</label><input class="adm-input" id="adm-en"></div>
+          <div class="adm-field"><label class="adm-label">簡介</label><textarea class="adm-input adm-textarea" id="adm-bio"></textarea></div>
+          <div class="adm-field"><label class="adm-label">標籤（空格分隔）</label><input class="adm-input" id="adm-pills"></div>
+        </div>
+        <div class="adm-section">
+          <div class="adm-section-title">數據統計</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div><label class="adm-label">數字1</label><input class="adm-input" id="adm-s0n"></div>
+            <div><label class="adm-label">標籤1</label><input class="adm-input" id="adm-s0l"></div>
+            <div><label class="adm-label">數字2</label><input class="adm-input" id="adm-s1n"></div>
+            <div><label class="adm-label">標籤2</label><input class="adm-input" id="adm-s1l"></div>
+            <div><label class="adm-label">數字3</label><input class="adm-input" id="adm-s2n"></div>
+            <div><label class="adm-label">標籤3</label><input class="adm-input" id="adm-s2l"></div>
+          </div>
+        </div>
+        <div class="adm-section">
+          <div class="adm-section-title">CTA 橫幅</div>
+          <div class="adm-field"><label class="adm-label">標題</label><input class="adm-input" id="adm-ctatitle"></div>
+          <div class="adm-field"><label class="adm-label">副標</label><input class="adm-input" id="adm-ctadesc"></div>
+          <div class="adm-field"><label class="adm-label">按鈕連結</label><input class="adm-input" id="adm-ctaurl"></div>
+        </div>
+      </div>
+
+      <!-- PORTFOLIO A -->
+      <div class="adm-pane" id="pane-portA">
+        <div class="adm-section">
+          <div class="adm-section-title">名稱設定</div>
+          <div class="adm-field"><label class="adm-label">分隔線文字</label><input class="adm-input" id="adm-portA-sep"></div>
+          <div class="adm-field"><label class="adm-label">主標題</label><input class="adm-input" id="adm-portA-title"></div>
+          <div class="adm-field"><label class="adm-label">副標</label><input class="adm-input" id="adm-portA-sub"></div>
+        </div>
+        <div class="adm-section">
+          <div class="adm-section-title">圖片管理（最多 5 張）</div>
+          <div class="port-admin-row" id="portA-admin-grid"></div>
+          <p style="font-size:10px;color:var(--adm-muted);text-align:center;margin-top:8px">點擊上傳 · 🎯 調整位置 · ✕ 移除</p>
+        </div>
+      </div>
+
+      <!-- PORTFOLIO B -->
+      <div class="adm-pane" id="pane-portB">
+        <div class="adm-section">
+          <div class="adm-section-title">名稱設定</div>
+          <div class="adm-field"><label class="adm-label">分隔線文字</label><input class="adm-input" id="adm-portB-sep"></div>
+          <div class="adm-field"><label class="adm-label">主標題</label><input class="adm-input" id="adm-portB-title"></div>
+          <div class="adm-field"><label class="adm-label">副標</label><input class="adm-input" id="adm-portB-sub"></div>
+        </div>
+        <div class="adm-section">
+          <div class="adm-section-title">圖片管理（最多 5 張）</div>
+          <div class="port-admin-row" id="portB-admin-grid"></div>
+          <p style="font-size:10px;color:var(--adm-muted);text-align:center;margin-top:8px">點擊上傳 · 🎯 調整位置 · ✕ 移除</p>
+        </div>
+      </div>
+
+      <!-- LINKS -->
+      <div class="adm-pane" id="pane-links">
+        <div class="adm-section">
+          <div class="adm-section-title">連結管理</div>
+          <div id="linkEditors"></div>
+          <button class="adm-add-btn" onclick="addLink()">+ 新增連結</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="adm-save-bar">
+      <button class="adm-save-btn" onclick="saveAll()">✦ 儲存並套用（重整後保留）</button>
+      <div class="adm-saved-msg" id="savedMsg">✓ 已儲存</div>
+    </div>
+  </div>
+</div>
+
+<!-- IMAGE POSITION MODAL -->
+<div class="pos-modal-overlay" id="posModal">
+  <div class="pos-modal-bg" onclick="closePosModal()"></div>
+  <div class="pos-modal">
+    <div class="pos-modal-title">🎯 調整圖片位置</div>
+    <div class="pos-modal-hint">拖拉圖片移動焦點，中心十字為顯示中心</div>
+    <div class="pos-canvas" id="posCanvas">
+      <img id="posImg" src="" alt="">
+      <div class="pos-crosshair"></div>
+    </div>
+    <div class="pos-coords" id="posCoords">位置：50% 50%</div>
+    <div class="pos-actions">
+      <button class="pos-cancel" onclick="closePosModal()">取消</button>
+      <button class="pos-save" onclick="savePosModal()">套用位置</button>
+    </div>
+  </div>
+</div>
+
+<!-- LINK EDIT MODAL -->
+<div class="link-modal-overlay" id="linkModal">
+  <div class="link-modal-bg" onclick="closeLinkModal()"></div>
+  <div class="link-modal">
+    <div class="link-modal-title">✦ 編輯連結</div>
+    <div class="adm-field"><label class="adm-label">圖示 Emoji</label><input class="adm-input" id="modal-icon"></div>
+    <div class="adm-field"><label class="adm-label">連結名稱</label><input class="adm-input" id="modal-name"></div>
+    <div class="adm-field"><label class="adm-label">說明文字</label><input class="adm-input" id="modal-desc"></div>
+    <div class="adm-field"><label class="adm-label">連結網址</label><input class="adm-input" id="modal-url"></div>
+    <div class="link-modal-actions">
+      <button class="link-modal-cancel" onclick="closeLinkModal()">取消</button>
+      <button class="link-modal-save" onclick="saveLinkModal()">儲存</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════
+   CONSTANTS & IMAGE SPECS
+══════════════════════════════════════ */
+const IMG_MIN_KB  = 10;        // 10 KB min
+const IMG_MAX_MB  = 1.5;       // 1.5 MB max (localStorage safe)
+const IMG_MAX_BYTES = IMG_MAX_MB * 1024 * 1024;
+const IMG_MIN_BYTES = IMG_MIN_KB * 1024;
+
+const LS_KEY = 'soulColorist_v4';
+
+/* ══════════════════════════════════════
+   DEFAULT STATE
+══════════════════════════════════════ */
+const DEFAULTS = {
+  avatar:null, avatarPos:'50% 50%',
+  name:'COCO 江', en:'Soul Colorist',
+  bio:'以溫柔細膩的筆觸描繪日常中微小卻閃亮的片刻，創作常結合寵物、自然與情緒感知，發展出帶有故事感與陪伴感的畫面語言。希望透過作品傳遞溫度，讓觀看的人在其中找到片刻安放。',
+  pills:'靈性插畫 療癒創作 寵物插畫 情緒感知',
+  s0n:'500+',s0l:'委託完成',s1n:'3yr',s1l:'創作年資',s2n:'💛',s2l:'療癒無數',
+  ctaTitle:'預約專屬插畫委託',ctaDesc:'讓畫筆為你珍藏最重要的記憶',ctaUrl:'https://lin.ee/w1ZRWuT',
+  slides:[
+    {tag:'最新消息',title:'春日靈魂色彩\n限定插畫系列上架',desc:'將內心最柔軟的感受，化為一幅畫',img:null,pos:'50% 50%'},
+    {tag:'委託開放中',title:'寵物插畫訂製\n為你的毛孩留下永恆',desc:'限量名額，歡迎洽詢',img:null,pos:'50% 50%'},
+    {tag:'情緒療癒',title:'讓畫面成為\n你的片刻安放',desc:'每一筆都帶著溫度與陪伴',img:null,pos:'50% 50%'},
+  ],
+  portA:{sep:'作品集 I',title:'Recent Works',sub:'近期創作精選',
+    imgs:[null,null,null,null,null], pos:['50% 50%','50% 50%','50% 50%','50% 50%','50% 50%']},
+  portB:{sep:'作品集 II',title:'Selected Works',sub:'精選作品展示',
+    imgs:[null,null,null,null,null], pos:['50% 50%','50% 50%','50% 50%','50% 50%','50% 50%']},
+  links:[
+    {icon:'💬',color:'ic-sage',name:'加入 LINE@',desc:'第一手消息 · 委託諮詢',url:'https://lin.ee/w1ZRWuT'},
+    {icon:'📸',color:'ic-rose',name:'Instagram',desc:'@soul_colorist_cocoj · 日常創作',url:'https://www.instagram.com/soul_colorist_cocoj'},
+    {icon:'🎨',color:'ic-peach',name:'插畫委託方案',desc:'寵物 · 人像 · 情緒療癒系列',url:'#'},
+    {icon:'🛍',color:'ic-lav',name:'線上商店',desc:'插畫周邊 · 明信片 · 數位圖檔',url:'#'},
+    {icon:'✉️',color:'ic-gold',name:'商業合作洽詢',desc:'品牌插畫 · 授權 · 活動合作',url:'#'},
+  ]
+};
+
+let S = {};
+
+function loadState(){
+  try{
+    const raw=localStorage.getItem(LS_KEY);
+    if(raw){ S=JSON.parse(raw); migrateState(); }
+    else { S=JSON.parse(JSON.stringify(DEFAULTS)); }
+  }catch(e){ S=JSON.parse(JSON.stringify(DEFAULTS)); }
+}
+
+function migrateState(){
+  // ensure new fields exist
+  if(!S.portA){S.portA=JSON.parse(JSON.stringify(DEFAULTS.portA));}
+  if(!S.portB){S.portB=JSON.parse(JSON.stringify(DEFAULTS.portB));}
+  if(!S.portA.pos){S.portA.pos=['50% 50%','50% 50%','50% 50%','50% 50%','50% 50%'];}
+  if(!S.portB.pos){S.portB.pos=['50% 50%','50% 50%','50% 50%','50% 50%','50% 50%'];}
+  S.slides.forEach(sl=>{ if(!sl.pos) sl.pos='50% 50%'; });
+  if(!S.avatarPos) S.avatarPos='50% 50%';
+}
+
+function persistState(){
+  try{ localStorage.setItem(LS_KEY,JSON.stringify(S)); }
+  catch(e){ alert('⚠️ 儲存空間不足！\n\n圖片檔案可能太大，建議：\n• 壓縮圖片至 300KB 以下再上傳\n• 或減少同時上傳的圖片數量'); }
+}
+
+/* ══════════════════════════════════════
+   IMAGE PROCESSING UTILITY
+══════════════════════════════════════ */
+// Compress image to target max dimension & quality
+function compressImage(file, maxDim=1200, quality=0.82){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      const img=new Image();
+      img.onload=()=>{
+        let{width,height}=img;
+        if(width>maxDim||height>maxDim){
+          if(width>height){height=Math.round(height*maxDim/width);width=maxDim;}
+          else{width=Math.round(width*maxDim/height);height=maxDim;}
+        }
+        const canvas=document.createElement('canvas');
+        canvas.width=width; canvas.height=height;
+        canvas.getContext('2d').drawImage(img,0,0,width,height);
+        resolve(canvas.toDataURL('image/jpeg',quality));
+      };
+      img.onerror=reject;
+      img.src=ev.target.result;
+    };
+    reader.onerror=reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function fileSizeLabel(bytes){
+  if(bytes<1024) return bytes+'B';
+  if(bytes<1048576) return (bytes/1024).toFixed(0)+'KB';
+  return (bytes/1048576).toFixed(1)+'MB';
+}
+
+/* ══════════════════════════════════════
+   GENERIC IMAGE UPLOAD BUILDER
+══════════════════════════════════════ */
+// Returns a DOM element for image upload with size info & position
+// onUpload(base64) called when image ready
+function buildImgUpload({id, currentSrc, currentPos, onUpload, aspectHint='橫幅', isSquare=false}){
+  const wrap=document.createElement('div');
+
+  const zone=document.createElement('div');
+  zone.className='img-upload-zone';
+  zone.innerHTML=`
+    <input type="file" accept="image/*" id="file-${id}">
+    <div class="img-upload-icon">🖼</div>
+    <div class="img-upload-txt"><strong>點擊上傳</strong> ${aspectHint}圖片<br>JPG / PNG / WEBP</div>
+    <div class="img-spec">
+      <span class="img-spec-tag green">最小：${IMG_MIN_KB}KB</span>
+      <span class="img-spec-tag orange">建議：100–500KB</span>
+      <span class="img-spec-tag red">上限：${IMG_MAX_MB}MB</span>
+    </div>
+  `;
+
+  const adjuster=document.createElement('div');
+  adjuster.className='img-adjuster'+(currentSrc?' show':'');
+  adjuster.innerHTML=`
+    <div class="img-adjuster-preview" id="adjprev-${id}">
+      <img src="${currentSrc||''}" style="object-position:${currentPos||'50% 50%'}">
+    </div>
+    <div class="img-adjuster-hint"><span>↕↔</span> 拖拉可預覽裁切位置</div>
+  `;
+
+  const fileInfo=document.createElement('div');
+  fileInfo.className='img-file-info';
+
+  wrap.appendChild(zone);
+  wrap.appendChild(adjuster);
+  wrap.appendChild(fileInfo);
+
+  // drag-to-position on preview
+  setupDragPos(adjuster.querySelector('.img-adjuster-preview'), (px,py)=>{
+    // update live preview
+    adjuster.querySelector('img').style.objectPosition=`${px}% ${py}%`;
+  });
+
+  zone.querySelector('input[type=file]').addEventListener('change', async(e)=>{
+    const file=e.target.files[0]; if(!file) return;
+    const origSize=file.size;
+
+    if(origSize<IMG_MIN_BYTES){
+      fileInfo.className='img-file-info img-file-size-err';
+      fileInfo.textContent=`⚠ 檔案過小（${fileSizeLabel(origSize)}），請上傳更高解析度圖片`;
+      return;
+    }
+
+    fileInfo.className='img-file-info';
+    fileInfo.textContent=`處理中… 原始大小 ${fileSizeLabel(origSize)}`;
+
+    try{
+      const b64=await compressImage(file);
+      const finalSize=Math.round(b64.length*0.75); // base64 → bytes approx
+
+      if(finalSize>IMG_MAX_BYTES){
+        fileInfo.className='img-file-info img-file-size-err';
+        fileInfo.textContent=`⚠ 壓縮後仍超過 ${IMG_MAX_MB}MB（${fileSizeLabel(finalSize)}），請選更小的圖片`;
+        return;
+      }
+
+      // show adjuster
+      adjuster.querySelector('img').src=b64;
+      adjuster.querySelector('img').style.objectPosition='50% 50%';
+      adjuster.classList.add('show');
+
+      const sizeClass=finalSize<300*1024?'img-file-size-ok':finalSize<800*1024?'img-file-size-warn':'img-file-size-err';
+      fileInfo.className='img-file-info '+sizeClass;
+      fileInfo.textContent=`✓ 壓縮完成：${fileSizeLabel(finalSize)} ${finalSize>800*1024?'（建議再壓縮）':''}`;
+
+      onUpload(b64);
+    }catch(err){
+      fileInfo.textContent='上傳失敗，請再試一次';
+    }
+  });
+
+  return wrap;
+}
+
+/* ══════════════════════════════════════
+   DRAG-TO-POSITION (for preview areas)
+══════════════════════════════════════ */
+function setupDragPos(el, onChange){
+  let dragging=false, startX,startY,startPx,startPy;
+  const img=el.querySelector('img');
+  if(!img) return;
+
+  function getPosPercent(){
+    const pos=(img.style.objectPosition||'50% 50%').split(' ');
+    return[parseFloat(pos[0])||50, parseFloat(pos[1])||50];
+  }
+
+  el.addEventListener('mousedown',e=>{
+    dragging=true; el.classList.add('grabbing');
+    startX=e.clientX; startY=e.clientY;
+    [startPx,startPy]=getPosPercent();
+    e.preventDefault();
+  });
+  el.addEventListener('touchstart',e=>{
+    dragging=true; el.classList.add('grabbing');
+    startX=e.touches[0].clientX; startY=e.touches[0].clientY;
+    [startPx,startPy]=getPosPercent();
+  },{passive:true});
+
+  const move=(cx,cy)=>{
+    if(!dragging) return;
+    const rect=el.getBoundingClientRect();
+    const dx=(cx-startX)/rect.width*100;
+    const dy=(cy-startY)/rect.height*100;
+    // dragging image left → focal point moves right (inverse for natural feel)
+    const nx=Math.min(100,Math.max(0,startPx-dx));
+    const ny=Math.min(100,Math.max(0,startPy-dy));
+    img.style.objectPosition=`${nx}% ${ny}%`;
+    if(onChange) onChange(nx,ny);
+  };
+  document.addEventListener('mousemove',e=>move(e.clientX,e.clientY));
+  document.addEventListener('touchmove',e=>move(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+  const stop=()=>{ dragging=false; el.classList.remove('grabbing'); };
+  document.addEventListener('mouseup',stop);
+  document.addEventListener('touchend',stop);
+}
+
+/* ══════════════════════════════════════
+   IMAGE POSITION MODAL (for portfolio cells)
+══════════════════════════════════════ */
+let posCtx={key:null, idx:null};
+
+function openPosModal(key, idx){
+  posCtx={key,idx};
+  const img=document.getElementById('posImg');
+  const src=S['port'+key].imgs[idx];
+  const pos=S['port'+key].pos[idx]||'50% 50%';
+  img.src=src;
+  img.style.objectPosition=pos;
+  img.style.width='100%'; img.style.height='100%';
+  updatePosCoords(pos);
+  document.getElementById('posModal').classList.add('open');
+
+  // enable drag in modal
+  const canvas=document.getElementById('posCanvas');
+  canvas._dragSetup=false;
+  if(!canvas._dragReady){
+    canvas._dragReady=true;
+    setupDragPos(canvas,(px,py)=>{
+      updatePosCoords(`${px.toFixed(0)}% ${py.toFixed(0)}%`);
+    });
+  }
+}
+function updatePosCoords(pos){ document.getElementById('posCoords').textContent='焦點位置：'+pos; }
+function closePosModal(){ document.getElementById('posModal').classList.remove('open'); posCtx={key:null,idx:null}; }
+function savePosModal(){
+  const img=document.getElementById('posImg');
+  const pos=img.style.objectPosition||'50% 50%';
+  S['port'+posCtx.key].pos[posCtx.idx]=pos;
+  buildPortAdminGrid(posCtx.key);
+  renderPortfolio(posCtx.key);
+  closePosModal();
+}
+
+/* ══════════════════════════════════════
+   RENDER FRONT PAGE
+══════════════════════════════════════ */
+function renderAll(){ renderCarousel(); renderProfile(); renderLinks(); renderPortfolio('A'); renderPortfolio('B'); renderCTA(); }
+
+/* ── CAROUSEL ── */
+let cIdx=0, cAuto;
+function renderCarousel(){
+  const track=document.getElementById('carTrack');
+  const dotsEl=document.getElementById('carDots');
+  track.innerHTML=''; dotsEl.innerHTML='';
+  S.slides.forEach((sl,i)=>{
+    const div=document.createElement('div');
+    div.className=`car-slide car-s${i}`;
+    if(sl.img){
+      div.innerHTML=`<div class="car-bg-img" style="background-image:url('${sl.img}');background-position:${sl.pos||'50% 50%'}"></div><div class="car-bg-ovr"></div>`;
+    }
+    div.innerHTML+=`<div class="car-content">
+      <div class="car-tag">${sl.tag}</div>
+      <div class="car-title">${sl.title.replace(/\n/g,'<br>')}</div>
+      <div class="car-desc">${sl.desc}</div>
+    </div>`;
+    track.appendChild(div);
+    const dot=document.createElement('div');
+    dot.className='cdot'+(i===0?' on':'');
+    dot.onclick=()=>carGo(i);
+    dotsEl.appendChild(dot);
+  });
+  carGo(0);
+  clearInterval(cAuto);
+  cAuto=setInterval(()=>carSlide(1),5000);
+}
+function carGo(i){
+  cIdx=((i%S.slides.length)+S.slides.length)%S.slides.length;
+  document.getElementById('carTrack').style.transform=`translateX(-${cIdx*100}%)`;
+  document.querySelectorAll('.cdot').forEach((d,n)=>d.classList.toggle('on',n===cIdx));
+}
+function carSlide(d){ carGo(cIdx+d); }
+
+/* ── PROFILE ── */
+function renderProfile(){
+  document.getElementById('profileName').textContent=S.name;
+  document.getElementById('profileEn').textContent=S.en;
+  document.getElementById('profileBio').textContent=S.bio;
+  document.getElementById('pillRow').innerHTML=S.pills.trim().split(/\s+/).map(p=>`<span class="pill">${p}</span>`).join('');
+  ['0','1','2'].forEach(n=>{ document.getElementById(`stat${n}n`).textContent=S['s'+n+'n']; document.getElementById(`stat${n}l`).textContent=S['s'+n+'l']; });
+  const av=document.getElementById('avatarEl');
+  if(S.avatar){ av.innerHTML=`<img src="${S.avatar}" style="object-position:${S.avatarPos||'50% 50%'}" alt="avatar">`; }
+  else{ av.innerHTML='<span>🎨</span>'; }
+}
+
+/* ── CTA ── */
+function renderCTA(){
+  document.getElementById('ctaTitle').textContent=S.ctaTitle;
+  document.getElementById('ctaDesc').textContent=S.ctaDesc;
+  document.getElementById('ctaBtn').href=S.ctaUrl||'#';
+}
+
+/* ── PORTFOLIO (single slide) ── */
+const portIdx={A:0,B:0}; const portAuto={A:null,B:null};
+const portEmojis={A:['🌸','🌿','🐱','🦋','🌙'],B:['🌺','🎨','🌈','🦢','✨']};
+const portBg=['port-pc0','port-pc1','port-pc2','port-pc3','port-pc4'];
+
+function renderPortfolio(key){
+  const p=S['port'+key];
+  document.getElementById(`port${key}-sep`).textContent=p.sep;
+  document.getElementById(`port${key}-title`).textContent=p.title;
+  document.getElementById(`port${key}-sub`).textContent=p.sub;
+  const track=document.getElementById(`port${key}-track`);
+  const dotsEl=document.getElementById(`port${key}-dots`);
+  track.innerHTML=''; dotsEl.innerHTML='';
+
+  p.imgs.forEach((img,i)=>{
+    const div=document.createElement('div');
+    div.className=`port-slide ${portBg[i%5]}`;
+    if(img){
+      div.innerHTML=`<img src="${img}" style="object-position:${p.pos[i]||'50% 50%'}" alt="">`;
+    } else {
+      div.innerHTML=`<span class="ps-emoji">${portEmojis[key][i]}</span>`;
+    }
+    track.appendChild(div);
+    const dot=document.createElement('div');
+    dot.className='port-dot'+(i===0?' on':'');
+    dot.onclick=()=>portGo(key,i);
+    dotsEl.appendChild(dot);
+  });
+
+  portIdx[key]=0;
+  portGo(key,0);
+  clearInterval(portAuto[key]);
+  portAuto[key]=setInterval(()=>portSlide(key,1),4500);
+}
+
+function portGo(key,i){
+  const total=S['port'+key].imgs.length;
+  i=((i%total)+total)%total;
+  portIdx[key]=i;
+  document.getElementById(`port${key}-track`).style.transform=`translateX(-${i*100}%)`;
+  document.querySelectorAll(`#port${key}-dots .port-dot`).forEach((d,n)=>d.classList.toggle('on',n===i));
+  document.getElementById(`port${key}-counter`).textContent=`${i+1} / ${total}`;
+}
+function portSlide(key,dir){ portGo(key,portIdx[key]+dir); }
+
+/* ── LINKS ── */
+function renderLinks(){
+  const isAdmin=document.body.classList.contains('admin-mode');
+  document.getElementById('linksList').innerHTML=S.links.map((lk,i)=>`
+    <a href="${isAdmin?'#':lk.url}" class="lcard" onclick="handleLinkClick(event,${i})">
+      <div class="lcard-icon ${lk.color}">${lk.icon}</div>
+      <div class="lcard-body">
+        <div class="lcard-name">${lk.name}</div>
+        <div class="lcard-desc">${lk.desc}</div>
+      </div>
+      <span class="lcard-arr">›</span>
+      <span class="lcard-edit-badge">✎ 編輯</span>
+    </a>`).join('');
+}
+function handleLinkClick(e,idx){ if(document.body.classList.contains('admin-mode')){ e.preventDefault(); openLinkModal(idx); } }
+
+/* ══════════════════════════════════════
+   ADMIN OPEN / CLOSE
+══════════════════════════════════════ */
+let loggedIn=false;
+document.getElementById('adminTrigger').addEventListener('click',()=>{
+  if(!loggedIn){ openAdmin(); return; }
+  // toggle admin mode bar
+  if(!document.getElementById('adminOverlay').classList.contains('open')){
+    document.body.classList.toggle('admin-mode');
+    document.getElementById('adminTrigger').textContent=document.body.classList.contains('admin-mode')?'✕':'⚙️';
+    renderLinks();
+  } else { openAdmin(); }
+});
+
+function openAdmin(){
+  document.getElementById('adminOverlay').classList.add('open');
+  if(!loggedIn){ document.getElementById('admLogin').style.display='flex'; }
+  else{ document.getElementById('admLogin').style.display='none'; fillAdminFields(); }
+}
+function closeAdmin(){ document.getElementById('adminOverlay').classList.remove('open'); }
+
+function doLogin(){
+  if(document.getElementById('loginUser').value==='admin'&&document.getElementById('loginPass').value==='1234'){
+    loggedIn=true;
+    document.body.classList.add('admin-mode');
+    document.getElementById('adminTrigger').textContent='✕';
+    document.getElementById('admLogin').style.display='none';
+    document.getElementById('loginErr').classList.remove('show');
+    fillAdminFields();
+    renderLinks();
+  } else { document.getElementById('loginErr').classList.add('show'); }
+}
+document.getElementById('loginPass').addEventListener('keydown',e=>{ if(e.key==='Enter') doLogin(); });
+
+/* ══════════════════════════════════════
+   TABS
+══════════════════════════════════════ */
+function switchTab(name){
+  document.querySelectorAll('.adm-tab').forEach((t,i)=>{
+    t.classList.toggle('active',['carousel','profile','portA','portB','links'][i]===name);
+  });
+  document.querySelectorAll('.adm-pane').forEach(p=>p.classList.remove('active'));
+  document.getElementById('pane-'+name).classList.add('active');
+  if(name==='portA') buildPortAdminGrid('A');
+  if(name==='portB') buildPortAdminGrid('B');
+  if(name==='links') buildLinkEditors();
+}
+
+/* ══════════════════════════════════════
+   FILL ADMIN FIELDS
+══════════════════════════════════════ */
+function fillAdminFields(){
+  document.getElementById('adm-name').value=S.name;
+  document.getElementById('adm-en').value=S.en;
+  document.getElementById('adm-bio').value=S.bio;
+  document.getElementById('adm-pills').value=S.pills;
+  ['0','1','2'].forEach(n=>{ document.getElementById(`adm-s${n}n`).value=S['s'+n+'n']; document.getElementById(`adm-s${n}l`).value=S['s'+n+'l']; });
+  document.getElementById('adm-ctatitle').value=S.ctaTitle;
+  document.getElementById('adm-ctadesc').value=S.ctaDesc;
+  document.getElementById('adm-ctaurl').value=S.ctaUrl||'';
+  document.getElementById('adm-portA-sep').value=S.portA.sep;
+  document.getElementById('adm-portA-title').value=S.portA.title;
+  document.getElementById('adm-portA-sub').value=S.portA.sub;
+  document.getElementById('adm-portB-sep').value=S.portB.sep;
+  document.getElementById('adm-portB-title').value=S.portB.title;
+  document.getElementById('adm-portB-sub').value=S.portB.sub;
+  buildSlideEditors();
+  buildAvatarUpload();
+}
+
+/* ══════════════════════════════════════
+   AVATAR UPLOAD
+══════════════════════════════════════ */
+function buildAvatarUpload(){
+  const wrap=document.getElementById('avatar-upload-wrap');
+  wrap.innerHTML='';
+  const el=buildImgUpload({
+    id:'avatar', currentSrc:S.avatar, currentPos:S.avatarPos,
+    aspectHint:'頭像（建議正方形）', isSquare:true,
+    onUpload:(b64)=>{ S.avatar=b64; S.avatarPos='50% 50%'; }
+  });
+  // watch drag changes to save pos
+  const prev=el.querySelector('.img-adjuster-preview img');
+  if(prev){
+    const observer=new MutationObserver(()=>{ S.avatarPos=prev.style.objectPosition||'50% 50%'; });
+    observer.observe(prev,{attributes:true,attributeFilter:['style']});
+  }
+  wrap.appendChild(el);
+}
+
+/* ══════════════════════════════════════
+   SLIDE EDITORS
+══════════════════════════════════════ */
+function buildSlideEditors(){
+  const c=document.getElementById('slideEditors'); c.innerHTML='';
+  S.slides.forEach((sl,i)=>{
+    const sec=document.createElement('div'); sec.className='adm-section';
+    const title=document.createElement('div'); title.className='adm-section-title'; title.textContent=`輪播 ${i+1}`;
+    sec.appendChild(title);
+
+    const imgWrap=buildImgUpload({
+      id:`sl${i}`, currentSrc:sl.img, currentPos:sl.pos,
+      aspectHint:'橫幅背景（16:9 最佳）',
+      onUpload:(b64)=>{ sl.img=b64; sl.pos='50% 50%'; }
+    });
+    // watch drag
+    const prev=imgWrap.querySelector('.img-adjuster-preview img');
+    if(prev){
+      const obs=new MutationObserver(()=>{ sl.pos=prev.style.objectPosition||'50% 50%'; });
+      obs.observe(prev,{attributes:true,attributeFilter:['style']});
+    }
+    sec.appendChild(imgWrap);
+
+    ['tag','title','desc'].forEach((field,fi)=>{
+      const labels=['標籤','標題（換行用 \\n）','副標'];
+      const d=document.createElement('div'); d.className='adm-field';
+      d.innerHTML=`<label class="adm-label">${labels[fi]}</label>
+        <input class="adm-input" id="sl${i}-${field}" value="${field==='title'?sl.title.replace(/\n/g,'\\n'):sl[field]}">`;
+      sec.appendChild(d);
+    });
+    c.appendChild(sec);
+  });
+}
+
+/* ══════════════════════════════════════
+   PORTFOLIO ADMIN GRID
+══════════════════════════════════════ */
+function buildPortAdminGrid(key){
+  const grid=document.getElementById(`port${key}-admin-grid`);
+  grid.innerHTML='';
+  for(let i=0;i<5;i++){
+    const img=S['port'+key].imgs[i];
+    const pos=S['port'+key].pos[i]||'50% 50%';
+    const cell=document.createElement('div'); cell.className='pa-cell';
+    cell.innerHTML=`
+      <input type="file" accept="image/*">
+      ${img?`<img src="${img}" style="object-position:${pos}">`:`<span class="pa-cell-lbl">${portEmojis[key][i]}</span>`}
+      <button class="pa-cell-rm" onclick="removePortImg(event,'${key}',${i})">✕</button>
+      ${img?`<button class="pa-cell-pos" onclick="openPosModal('${key}',${i});event.stopPropagation();">🎯</button>`:''}
+    `;
+    cell.querySelector('input').addEventListener('change',async e=>{
+      const file=e.target.files[0]; if(!file) return;
+      if(file.size<IMG_MIN_BYTES){ alert(`⚠ 檔案過小（${fileSizeLabel(file.size)}），請上傳更高解析度圖片`); return; }
+      if(file.size>IMG_MAX_BYTES*3){ alert(`⚠ 檔案過大，請先壓縮再上傳`); return; }
+      try{
+        const b64=await compressImage(file);
+        S['port'+key].imgs[i]=b64;
+        S['port'+key].pos[i]='50% 50%';
+        buildPortAdminGrid(key);
+        renderPortfolio(key);
+      }catch(e){ alert('上傳失敗'); }
+    });
+    grid.appendChild(cell);
+  }
+}
+
+function removePortImg(e,key,idx){
+  e.stopPropagation();
+  S['port'+key].imgs[idx]=null; S['port'+key].pos[idx]='50% 50%';
+  buildPortAdminGrid(key); renderPortfolio(key);
+}
+
+/* ══════════════════════════════════════
+   LINK EDITORS
+══════════════════════════════════════ */
+function buildLinkEditors(){
+  const c=document.getElementById('linkEditors'); c.innerHTML='';
+  S.links.forEach((lk,i)=>{
+    const d=document.createElement('div'); d.className='link-adm-item';
+    d.innerHTML=`
+      <div class="link-adm-head">
+        <div class="link-adm-emoji-box">${lk.icon}</div>
+        <div class="link-adm-name">${lk.name}</div>
+        <button class="link-adm-rm" onclick="removeLink(${i})">刪除</button>
+      </div>
+      <div class="adm-field"><label class="adm-label">Emoji</label><input class="adm-input" id="lk${i}-icon" value="${lk.icon}"></div>
+      <div class="adm-field"><label class="adm-label">名稱</label><input class="adm-input" id="lk${i}-name" value="${lk.name}"></div>
+      <div class="adm-field"><label class="adm-label">說明</label><input class="adm-input" id="lk${i}-desc" value="${lk.desc}"></div>
+      <div class="adm-field"><label class="adm-label">網址</label><input class="adm-input" id="lk${i}-url" value="${lk.url}"></div>
+    `;
+    c.appendChild(d);
+  });
+}
+
+function addLink(){ S.links.push({icon:'🔗',color:'ic-peach',name:'新連結',desc:'說明文字',url:'#'}); buildLinkEditors(); }
+function removeLink(idx){ if(!confirm('確定刪除？')) return; S.links.splice(idx,1); buildLinkEditors(); }
+
+/* LINK MODAL */
+let modalLinkIdx=-1;
+function openLinkModal(idx){ modalLinkIdx=idx; const lk=S.links[idx]; document.getElementById('modal-icon').value=lk.icon; document.getElementById('modal-name').value=lk.name; document.getElementById('modal-desc').value=lk.desc; document.getElementById('modal-url').value=lk.url; document.getElementById('linkModal').classList.add('open'); }
+function closeLinkModal(){ document.getElementById('linkModal').classList.remove('open'); modalLinkIdx=-1; }
+function saveLinkModal(){ if(modalLinkIdx<0) return; S.links[modalLinkIdx]={...S.links[modalLinkIdx],icon:document.getElementById('modal-icon').value,name:document.getElementById('modal-name').value,desc:document.getElementById('modal-desc').value,url:document.getElementById('modal-url').value}; persistState(); renderLinks(); closeLinkModal(); showToast(); }
+
+/* ══════════════════════════════════════
+   SAVE ALL
+══════════════════════════════════════ */
+function saveAll(){
+  S.name=document.getElementById('adm-name').value;
+  S.en=document.getElementById('adm-en').value;
+  S.bio=document.getElementById('adm-bio').value;
+  S.pills=document.getElementById('adm-pills').value;
+  ['0','1','2'].forEach(n=>{ S['s'+n+'n']=document.getElementById(`adm-s${n}n`).value; S['s'+n+'l']=document.getElementById(`adm-s${n}l`).value; });
+  S.ctaTitle=document.getElementById('adm-ctatitle').value;
+  S.ctaDesc=document.getElementById('adm-ctadesc').value;
+  S.ctaUrl=document.getElementById('adm-ctaurl').value;
+  S.slides.forEach((sl,i)=>{
+    sl.tag=document.getElementById(`sl${i}-tag`).value;
+    sl.title=document.getElementById(`sl${i}-title`).value.replace(/\\n/g,'\n');
+    sl.desc=document.getElementById(`sl${i}-desc`).value;
+  });
+  S.portA.sep=document.getElementById('adm-portA-sep').value;
+  S.portA.title=document.getElementById('adm-portA-title').value;
+  S.portA.sub=document.getElementById('adm-portA-sub').value;
+  S.portB.sep=document.getElementById('adm-portB-sep').value;
+  S.portB.title=document.getElementById('adm-portB-title').value;
+  S.portB.sub=document.getElementById('adm-portB-sub').value;
+  S.links.forEach((lk,i)=>{ lk.icon=document.getElementById(`lk${i}-icon`).value; lk.name=document.getElementById(`lk${i}-name`).value; lk.desc=document.getElementById(`lk${i}-desc`).value; lk.url=document.getElementById(`lk${i}-url`).value; });
+  persistState();
+  renderAll();
+  showToast();
+}
+
+function showToast(){ const m=document.getElementById('savedMsg'); m.classList.add('show'); setTimeout(()=>m.classList.remove('show'),3000); }
+
+/* ══════════════════════════════════════
+   PETALS
+══════════════════════════════════════ */
+const pColors=['#f5c9b3','#e8a5c0','#c9b8e8','#bdd4c4','#f0d4c8'];
+function spawnPetal(){ const el=document.createElement('div'); el.className='petal'; const sz=8+Math.random()*14; el.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}vw;top:-60px;background:${pColors[Math.floor(Math.random()*pColors.length)]};animation-duration:${10+Math.random()*14}s;animation-delay:${Math.random()*3}s;border-radius:${Math.random()>.5?'50% 0 50% 0':'50%'};`; document.getElementById('petals').appendChild(el); setTimeout(()=>el.remove(),28000); }
+for(let i=0;i<8;i++) setTimeout(spawnPetal,i*600);
+setInterval(spawnPetal,2200);
+
+/* ══════════════════════════════════════
+   INIT
+══════════════════════════════════════ */
+loadState();
+renderAll();
+</script>
+</body>
+</html>
